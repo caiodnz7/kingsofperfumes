@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King of Perfumes – Decants & Originais</title>
+<style>
+:root {
+  --gold: #c89b2a;
+  --gold-dark: #b28721;
+  --text: #111;
+  --muted: #555;
+  --card-bg: #fff;
+  --surface: linear-gradient(180deg,#fff,#fff8f0);
+  --radius: 20px;
+  --shadow: 0 10px 35px rgba(18,18,18,0.06);
+}
+* {box-sizing:border-box;margin:0;padding:0;}
+body {font-family:Inter,Poppins,sans-serif;background:var(--surface);color:var(--text);}
+header {background:linear-gradient(180deg,#fff,#fff9f2);padding:32px 16px;text-align:center;}
+.brand {display:flex;gap:16px;align-items:center;justify-content:center;}
+.logo-crest {width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:#111;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.08);}
+h1 {font-size:1.6rem;margin-bottom:6px;letter-spacing:0.6px;}
+p.lead {color:var(--muted);font-size:1rem;}
+main {max-width:1300px;margin:32px auto;padding:0 18px;display:flex;flex-direction:column;gap:50px;}
+.section-title {font-size:1.4rem;font-weight:800;color:var(--gold-dark);margin-bottom:16px;border-left:4px solid var(--gold);padding-left:12px;}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;opacity:0;animation:fadeIn 1s forwards;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);}}
+.card {background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s ease,box-shadow .4s ease,border .3s ease;}
+.card:hover {transform:translateY(-12px);box-shadow:0 22px 60px rgba(18,18,18,0.12);border:1px solid var(--gold);filter:drop-shadow(0 4px 12px rgba(200,155,42,0.3));}
+.media {width:100%;height:340px;overflow:hidden;display:block;background:linear-gradient(180deg, #fff, #f6f6f6);}
+.media img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease,filter .3s ease;}
+.card:hover .media img {transform:scale(1.08);filter:brightness(1.05);}
+.content {padding:20px 20px 24px 20px;flex:1;display:flex;flex-direction:column;}
+.meta {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.title {font-size:1.15rem;font-weight:700;color:var(--text);}
+.origin {font-size:0.85rem;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,0.05);color:var(--muted);font-weight:600;}
+.desc {color:var(--muted);font-size:0.93rem;margin-top:6px;min-height:40px;}
+.price-row {display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.vol-price {display:flex;flex-direction:column;gap:6px;}
+.select-vol {padding:6px 10px;border-radius:12px;border:1px solid rgba(0,0,0,0.15);}
+.price {font-weight:900;color:var(--gold-dark);font-size:1.1rem;}
+.buy-btn {width:100%;padding:14px 16px;border-radius:14px;border:none;background:linear-gradient(90deg,var(--gold),var(--gold-dark));color:#021;cursor:pointer;font-weight:900;box-shadow:0 6px 22px rgba(200,155,42,0.25);transition:all .25s ease;}
+.buy-btn:hover {box-shadow:0 12px 28px rgba(200,155,42,0.45);transform:translateY(-2px);}
+#bonus-card {display:none;padding:22px;border-radius:var(--radius);border:2px solid var(--gold);background:linear-gradient(180deg,#fffbe6,#fff);text-align:center;margin-top:28px;font-weight:600;font-size:1rem;}
+#bonus-card h3{margin:6px 0 6px 0;font-size:1.25rem;}
+.whatsapp-float {position:fixed;right:20px;bottom:20px;width:68px;height:68px;border-radius:999px;background:#25D366;display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;box-shadow:0 8px 28px rgba(0,0,0,0.22);z-index:120;transition:transform .2s ease;}
+.whatsapp-float:hover {transform:scale(1.1);}
+footer {padding:32px 18px;text-align:center;color:var(--muted);font-size:0.95rem;}
+@media (max-width:640px){.media{height:280px}.brand{flex-direction:column}.logo-crest{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+  <div class="logo-crest">K</div>
+  <div>
+    <h1>King of Perfumes – Decants & Originais</h1>
+    <p class="lead">Catálogo premium • Decants masculinos • Entrega rápida</p>
+  </div>
+</div>
+</header>
+<main>
+  <div>
+    <div class="section-title">Árabes</div>
+    <section class="grid" id="arabes-grid"></section>
+  </div>
+  <div>
+    <div class="section-title">Nacionais</div>
+    <section class="grid" id="nacionais-grid"></section>
+  </div>
+  <div>
+    <div class="section-title">Importados</div>
+    <section class="grid" id="importados-grid"></section>
+  </div>
+  <div style="max-width:1200px;margin:26px auto;padding:0 18px">
+    <div id="bonus-card">
+      <h3>Bônus Exclusivo 🎁</h3>
+      <p>Ao solicitar 2 vezes o mesmo produto, ganhe um brinde especial na próxima compra. Consulte condições via WhatsApp.</p>
+    </div>
+  </div>
+</main>
+<a class="whatsapp-float" id="wa-float" href="https://wa.me/5561991195673" target="_blank">💬</a>
+<footer>
+© 2025 King of Perfumes – Todos os direitos reservados • Contato: (61) 99119-5673
+</footer>
+<script>
+const PRODUCTS = [
+  {name:'Spectre Bronzite', url:'https://acdn-us.mitiendanube.com/stores/001/659/388/products/maison-alhambra-sceptre-bronzite-4d2f77890f3993635817259053641549-1024-1024.jpg', category:'Arabe'},
+  {name:'Attar Al Wesal', url:'https://cdn.awsli.com.br/2500x2500/2627/2627445/produto/2500171619ad8560ad4.jpg', category:'Arabe'},
+  {name:'Homem Sagaz', url:'https://acdn-us.mitiendanube.com/stores/003/972/644/products/1000075808-48003288d29cd0d8a117183032686697-1024-1024.jpg', category:'Nacional'},
+  {name:'Homem Cor.ágio', url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu4vAWCLDztf-yoP9hQjVxBwNFsUsS1YNSJg&s', category:'Nacional'},
+  {name:'Zaad Tradicional', url:'https://fimgs.net/mdimg/perfume/social.3990.jpg', category:'Nacional'},
+  {name:'Kouros', url:'https://fimgs.net/photogram/p180/su/jk/OYcuZeBKpo7UG8p3.jpg', category:'Importado'},
+  {name:'Egeo Spicy Vibe', url:'https://res.cloudinary.com/beleza-na-web/image/upload/w_1500,f_auto,fl_progressive,q_auto:best/v1/imagens/product/B84214/be921aee-05e1-45b3-8ff3-dc4a06574ce9-egeo-spicy-vibe-boticario-desodorante-colonia-masculino-90ml.png', category:'Nacional'},
+  {name:'Egeo Tradicional', url:'https://acdn-us.mitiendanube.com/stores/004/056/675/products/egeo_01a-62d87e9dab41cbce0317046709199545-1024-1024.webp', category:'Nacional'},
+  {name:'Antonio Banderas', url:'https://cdn.awsli.com.br/2500x2500/2380/2380440/produto/172321446/d6cd2e2786.jpg', category:'Importado'},
+  {name:'Phantom', url:'https://www.fluenzi.com.br/cdn/shop/files/decant-phantom-edt-paco-rabanne-masculino-fluenzi.png?v=1730658712', category:'Importado'},
+  {name:'Polo Green', url:'https://images.tcdn.com.br/img/img_prod/702874/copia_perfume_polo_ralph_lauren_edt_10ml_3599_1_0dcf3ee064c0e940e743b6ca0bc2491d.jpg', category:'Importado'},
+  {name:'Kaiak', url:'https://acdn-us.mitiendanube.com/stores/004/056/675/products/natura_kaiaknovo_1-996b71e0abb994489117038810845512-480-0.jpg', category:'Nacional'},
+  {name:'Nautica Voyage', url:'https://cdn.dooca.store/63020/products/naut-1_1600x1600+fill_ffffff.jpeg?v=1713388729', category:'Importado'},
+  {name:'Clash', url:'https://fimgs.net/mdimg/perfume/social.103715.jpg', category:'Nacional'},
+  {name:'Portinari', url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK0cKAGY2vdwuqqSRlc8DwMe9Ajy0MZ0Bpng&s', category:'Nacional'},
+  {name:'Homem Essence', url:'https://acdn-us.mitiendanube.com/stores/004/056/675/products/natura_homem_2-e2d9a46c7c41d271ba17038932854418-640-0.webp', category:'Nacional'},
+  {name:'Homem Dom', url:'https://acdn-us.mitiendanube.com/stores/004/056/675/products/natura_homem_3-1c6f75588484538d9a17038932945462-640-0.webp', category:'Nacional'},
+  {name:'Sauvage Dior', url:'https://cdn.awsli.com.br/2500x2500/1336/1336280/produto/286394791/dior---decant-perfume-sauvage-masculino-edt-rf-importados-cwb-ni8xjlcng2.png', category:'Importado'},
+  {name:'Bleu de Chanel', url:'https://images.tcdn.com.br/img/img_prod/702874/decant_perfume_chanel_bleu_eau_de_parfum_masculino_10ml_3747_1_ff56e937f2b124dd102fa62600779701.jpg', category:'Importado'},
+  {name:'Malbec Black', url:'https://http2.mlstatic.com/D_NQ_NP_2X_803859-MLB72647344465_112023-F-malbec-black-10-ml-flaconete-decant-boticario.webp', category:'Nacional'}
+];
+
+const clickCounts = {};
+
+function getVolumeOptions(category){
+  if(category.toLowerCase()==='nacional') return [{vol:'5ml', price:15},{vol:'10ml', price:25}];
+  return [{vol:'5ml', price:25},{vol:'10ml', price:35}];
+}
+
+function createCard(prod){
+  const div = document.createElement('article');
+  div.className = 'card';
+  div.dataset.name = prod.name;
+  clickCounts[prod.name] = 0;
+  const options = getVolumeOptions(prod.category).map(o=>`<option value="${o.price}">${o.vol} - R$${o.price}</option>`).join('');
+  div.innerHTML = `
+    <a class="media" href="#"><img src="${prod.url}" alt="${prod.name}"></a>
+    <div class="content">
+      <div class="meta">
+        <div>
+          <div class="title">${prod.name}</div>
+          <div class="desc">${prod.category} • Decant premium</div>
+        </div>
+        <div class="origin">${prod.category}</div>
+      </div>
+      <div class="price-row">
+        <div class="vol-price">
+          <select class="select-vol">
+            ${options}
+          </select>
+          <div class="price">R$ ${getVolumeOptions(prod.category)[0].price}</div>
+        </div>
+        <div style="text-align:right;min-width:120px;">
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const select = div.querySelector('.select-vol');
+  const priceEl = div.querySelector('.price');
+  select.addEventListener('change', e=>{
+    priceEl.textContent = `R$ ${e.target.value}`;
+  });
+  return div;
+}
+
+PRODUCTS.forEach(prod=>{
+  const card = createCard(prod);
+  const cat = prod.category.toLowerCase();
+  if(cat==='nacional') document.getElementById('nacionais-grid').appendChild(card);
+  else if(cat==='importado') document.getElementById('importados-grid').appendChild(card);
+  else if(cat==='arabe') document.getElementById('arabes-grid').appendChild(card);
+});
+
+document.querySelectorAll('.buy-btn').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const card = e.target.closest('.card');
+    const name = card.dataset.name;
+    clickCounts[name]++;
+    const select = card.querySelector('.select-vol');
+    const volText = select.options[select.selectedIndex].text.split(' - ')[0];
+    const price = select.options[select.selectedIndex].value;
+    const msg = `Olá! Tenho interesse no perfume ${name} — ${volText} — R$${price}. Ainda está disponível?`;
+    window.open(`https://wa.me/5561991195673?text=${encodeURIComponent(msg)}`, '_blank');
+    if(clickCounts[name] === 2){
+      const bonus = document.getElementById('bonus-card');
+      bonus.style.display = 'block';
+      bonus.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
